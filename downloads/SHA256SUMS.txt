@@ -1,0 +1,4 @@
+2967603e1514ad7ce9811dcb9ccb1bdaa64e468e72c6d24f2aee58316ef3e49a  downloads/crapcovers_2.1.6_amd64.deb
+f81b756dcc9763944e5f526264775a48a8ebb36ee9b37189c2955b514dff3773  downloads/CRAPCovers-Windows-x64.exe
+d5e8439377cd3692af1ee1f6dc5a22160665432232f3b4cf6a6b7cab6680f42e  downloads/CRAPCovers-Windows-x64.zip
+bd36830040fb0dabce039bfb63e6546bcfa7d3e62ba4b1c075a0de8eda620873  downloads/crapcovers_2.1.6_amd64.zip

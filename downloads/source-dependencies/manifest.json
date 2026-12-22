@@ -1,0 +1,37 @@
+[
+  {
+    "component": "mutagen",
+    "version": "1.47.0",
+    "file": "mutagen-1.47.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/81/e6/64bc71b74eef4b68e61eb921dcf72dabd9e4ec4af1e11891bbd312ccbb77/mutagen-1.47.0.tar.gz",
+    "sha256": "719fadef0a978c31b4cf3c956261b3c58b6948b32023078a2117b1de09f0fc99"
+  },
+  {
+    "component": "pyinstaller",
+    "version": "5.13.2",
+    "file": "pyinstaller-5.13.2.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/bd/23/c5f0163b2049699cdbb511eac72798f017d4c9a3f4ba571fbef398156e3d/pyinstaller-5.13.2.tar.gz",
+    "sha256": "c8e5d3489c3a7cc5f8401c2d1f48a70e588f9967e391c3b06ddac1f685f8d5d2"
+  },
+  {
+    "component": "pyinstaller",
+    "version": "6.11.1",
+    "file": "pyinstaller-6.11.1.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/55/d4/54f5f5c73b803e6256ea97ffc6ba8a305d9a5f57f85f9b00b282512bf18a/pyinstaller-6.11.1.tar.gz",
+    "sha256": "491dfb4d9d5d1d9650d9507daec1ff6829527a254d8e396badd60a0affcb72ef"
+  },
+  {
+    "component": "pyinstaller-hooks-contrib",
+    "version": "2023.10",
+    "file": "pyinstaller-hooks-contrib-2023.10.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/3d/e0/d41437880dc87abfc28cb6ae965d113dfd9d7151ef61223b71488062a114/pyinstaller-hooks-contrib-2023.10.tar.gz",
+    "sha256": "4b4a998036abb713774cb26534ca06b7e6e09e4c628196017a10deb11a48747f"
+  },
+  {
+    "component": "pyinstaller-hooks-contrib",
+    "version": "2024.10",
+    "file": "pyinstaller_hooks_contrib-2024.10.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/73/6a/9d0057e312b85fbd17a79e1c1955d115fd9bbc78b85bab757777c8ef2307/pyinstaller_hooks_contrib-2024.10.tar.gz",
+    "sha256": "8a46655e5c5b0186b5e527399118a9b342f10513eb1425c483fa4f6d02e8800c"
+  }
+]

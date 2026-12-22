@@ -1,0 +1,3 @@
+These are unmodified copyright files for the exact Debian packages from which bundled native libraries were copied. The manifest records their hashes and package/source versions. Pillow wheel libraries are covered by Pillow-LICENSE; CPython extensions by PYTHON-LICENSE.txt. Full referenced common-license texts are copied here as well. File-specific licenses apply: GPL/LGPL notices for build tools elsewhere in an upstream source package do not automatically license every runtime library under GPL/LGPL.
+
+FreeType is used under the FreeType License (FTL) option. Portions of this software are copyright The FreeType Project (www.freetype.org). All rights reserved.

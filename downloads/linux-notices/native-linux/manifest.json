@@ -1,0 +1,533 @@
+{
+  "schema": 1,
+  "libraries": [
+    {
+      "file": "_internal/PIL/_imaging.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "28a22e8cdfe2f7cd15a98551cbe737198b69d22266e19e98dd796d0e6515278f",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/PIL/_imagingcms.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "e423efe7a4ff703ed5e70eff519697c0cf641e674f29d2446c4af895f0a4f1be",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/PIL/_imagingmath.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1cc372f73a5562f6a0a364bfd1c42234e42e67403f814a83aab901136cce3a29",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/PIL/_imagingtk.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "552d5cfbd5ff372738a084dd9f8e17af05cc23efddd4583fd677b10225cd7ead",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/PIL/_webp.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "4d81e0eeb3333d6eaa4bd5ebfc2a59932b8e19dbf6d9cea095be9fe1126085a1",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/lib-dynload/_bz2.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ae42243df1c080e5af8eb2f2619a4e413f0b8bd4a46f715f150c9d474f0e9e6c",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_codecs_cn.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "5895977f863ba1490b56703101b4b9ffd25f933274b6b331cd2bc8cb7caf3878",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_codecs_hk.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "bbd619cc3f082eb7fb4a3e1ae91a19a467627fdcffc2af52c2c4bf855b16591c",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_codecs_iso2022.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "75e60fc529d097c93bbf72c4eec553f452e31f67e6fa70ac7ef217d8b08341d5",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_codecs_jp.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "06fb5fd14b1487bba1b4149fa0d9288f2475938f9a579029fc4c07a688d9f3c4",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_codecs_kr.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "93b4e0d6fb1a01e167a2decaf69b8923394d72eff51cf070688be46359e48b45",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_codecs_tw.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "ba3d1c0d7076096d9ad7f615cb2f7d247c10ea0b7a0703ecb27978c3cb9304c3",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_contextvars.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "bc30f1b88402c7de25c1c790405c6de6e5697415091b47b315a2035023dbcdd3",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_ctypes.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "fcc7e744c4d4923015d27b8461899564473933ac7a0e53f8d1306e40570f8ead",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_decimal.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "d7342e76034974351f643eaef17b301608a22808fae59bd77e22c9ee5d5ba8bb",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_hashlib.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "7ded6cb2f2e9df88a3a140fc22e1928a1cdb32a915df255f01bfdc249b6e9da4",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_json.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "7b7186b46f0c4bb0ede0fcbb8a2fb0de3cc06a61709832cd92414c72bfcf15a8",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_lzma.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "1a46cb3bef851851ef1df96943860838a832693ae1165be3a740454b7f9caa07",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_multibytecodec.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "579fa1368a610c7b0bc1851b04586859beb103eed75c37f2dac374ef910dced6",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_queue.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b1c61eed69a85d84701d16c841facb3c2cec78d6e7fcf39244711c45561d7717",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_ssl.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "78e47b6cc76acace7d0f5d1942d503334847602a14dab8304a0cf7895055f3ec",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_tkinter.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "00737a3b4eb51c87c8c6c6caea0b1019c0a983b8bd911eb4c2ab1d426229a6c7",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_typing.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "a76075b368f196420326f0a82e403956553317b8259c8b68ddb87668422ed18f",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/_uuid.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "94eccc8a75bd3287a940be6bebc61bcc9bad5b95dfbe8310d8a2a2dc75fc452c",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/mmap.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "fd77a2c1d3d89f4634e7bcb19e0c93440e4b813f7cfb5248bbc0b5d7a20718f8",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/resource.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "b31e287aa1309aa439c05264ba502077870f701d80fc3a2f0f2898d6bbf4b695",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/lib-dynload/termios.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "68c6704bf3ef6943d97993e09e7368c0d503be2e31c5d7238e997e69e7a24e44",
+      "component": "CPython 3.11.2",
+      "notices": "PYTHON-LICENSE.txt"
+    },
+    {
+      "file": "_internal/libBLT.2.5.so.8.6",
+      "sha256": "aefa17f594e8c25658f22dfcb50cefec4f979b4a309590fdf9912e081d369aad",
+      "component": "tk8.6-blt2.5",
+      "version": "2.5.3+dfsg-4.1",
+      "source_package": "blt",
+      "source_version": "2.5.3+dfsg-4.1",
+      "notices": "native-linux/tk8.6-blt2.5-copyright.txt"
+    },
+    {
+      "file": "_internal/libX11.so.6",
+      "sha256": "688d7edc1a02a0e7993722d57a42821b22435e249071554625a5ec4784787d3d",
+      "component": "libx11-6:amd64",
+      "version": "2:1.8.4-2+deb12u2",
+      "source_package": "libx11",
+      "source_version": "2:1.8.4-2+deb12u2",
+      "notices": "native-linux/libx11-6-copyright.txt"
+    },
+    {
+      "file": "_internal/libXau-154567c4.so.6.0.0",
+      "sha256": "05484d24bf78cb8ed03169f1cb067204d829cb7af21de8820400d29d115e4320",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libXau.so.6",
+      "sha256": "833aa73cf8f645330907d5923fcbf380e0895ab2551d522b41b0308747a51e27",
+      "component": "libxau6:amd64",
+      "version": "1:1.0.9-1",
+      "source_package": "libxau",
+      "source_version": "1:1.0.9-1",
+      "notices": "native-linux/libxau6-copyright.txt"
+    },
+    {
+      "file": "_internal/libXdmcp.so.6",
+      "sha256": "911ecd1cf42f310e788652f2719803bb4632e077b6e292af31b876c836bba264",
+      "component": "libxdmcp6:amd64",
+      "version": "1:1.1.2-3",
+      "source_package": "libxdmcp",
+      "source_version": "1:1.1.2-3",
+      "notices": "native-linux/libxdmcp6-copyright.txt"
+    },
+    {
+      "file": "_internal/libXext.so.6",
+      "sha256": "32471a718f4cfef053aae4b84154ebb34ad16996d5db5dd6254e41e5fb36079e",
+      "component": "libxext6:amd64",
+      "version": "2:1.3.4-1+b1",
+      "source_package": "libxext",
+      "source_version": "2:1.3.4-1",
+      "notices": "native-linux/libxext6-copyright.txt"
+    },
+    {
+      "file": "_internal/libXft.so.2",
+      "sha256": "38ba00e2a6173c472d056548e27a7403fa7677c9e5cd2cda58a2f7a9243d65fb",
+      "component": "libxft2:amd64",
+      "version": "2.3.6-1",
+      "source_package": "xft",
+      "source_version": "2.3.6-1",
+      "notices": "native-linux/libxft2-copyright.txt"
+    },
+    {
+      "file": "_internal/libXrender.so.1",
+      "sha256": "5cd723d723504af24d297cf9bc87156c0e023f4becbee2ce8432555cbaa73836",
+      "component": "libxrender1:amd64",
+      "version": "1:0.9.10-1.1",
+      "source_package": "libxrender",
+      "source_version": "1:0.9.10-1.1",
+      "notices": "native-linux/libxrender1-copyright.txt"
+    },
+    {
+      "file": "_internal/libXss.so.1",
+      "sha256": "6528937e7cb205fd279c08780dfb3845d6ca35de151ed3c9c8d39f3eab6b782b",
+      "component": "libxss1:amd64",
+      "version": "1:1.2.3-1",
+      "source_package": "libxss",
+      "source_version": "1:1.2.3-1",
+      "notices": "native-linux/libxss1-copyright.txt"
+    },
+    {
+      "file": "_internal/libbrotlicommon.so.1",
+      "sha256": "7a22eb878ad6033f1ee0908faeb5d665aa0809a1da2eb6f49bf37081cfff888a",
+      "component": "libbrotli1:amd64",
+      "version": "1.0.9-2+deb12u1",
+      "source_package": "brotli",
+      "source_version": "1.0.9-2+deb12u1",
+      "notices": "native-linux/libbrotli1-copyright.txt"
+    },
+    {
+      "file": "_internal/libbrotlidec.so.1",
+      "sha256": "0ed56000cc214627a4f00af7b7a20c86ffdc9de4d81d56ce12cba637ab9b3ff0",
+      "component": "libbrotli1:amd64",
+      "version": "1.0.9-2+deb12u1",
+      "source_package": "brotli",
+      "source_version": "1.0.9-2+deb12u1",
+      "notices": "native-linux/libbrotli1-copyright.txt"
+    },
+    {
+      "file": "_internal/libbsd.so.0",
+      "sha256": "c34693b27401e6e74d7ac32184c79bfb0cca936d3b1be990d435124a6a5686f5",
+      "component": "libbsd0:amd64",
+      "version": "0.11.7-2",
+      "source_package": "libbsd",
+      "source_version": "0.11.7-2",
+      "notices": "native-linux/libbsd0-copyright.txt"
+    },
+    {
+      "file": "_internal/libbz2.so.1.0",
+      "sha256": "e4f501c8bd22390e42422691093d8af4e744a3e854809b809948055e8b08bda5",
+      "component": "libbz2-1.0:amd64",
+      "version": "1.0.8-5+b1",
+      "source_package": "bzip2",
+      "source_version": "1.0.8-5",
+      "notices": "native-linux/libbz2-1.0-copyright.txt"
+    },
+    {
+      "file": "_internal/libcrypto.so.3",
+      "sha256": "aa01e614af634bc7c8b678c9250b5c4f613c61989bacf0a5d6aed6570e7dcabd",
+      "component": "libssl3:amd64",
+      "version": "3.0.22-1~deb12u2",
+      "source_package": "openssl",
+      "source_version": "3.0.22-1~deb12u2",
+      "notices": "native-linux/libssl3-copyright.txt"
+    },
+    {
+      "file": "_internal/libexpat.so.1",
+      "sha256": "a0fbb882d2b454a933291f94f42be760f9f4e116898c58a12747423bcd3ebe5f",
+      "component": "libexpat1:amd64",
+      "version": "2.5.0-1+deb12u6",
+      "source_package": "expat",
+      "source_version": "2.5.0-1+deb12u6",
+      "notices": "native-linux/libexpat1-copyright.txt"
+    },
+    {
+      "file": "_internal/libffi.so.8",
+      "sha256": "983e72b7e964f3db43fe8a3dc8b338e731fade6ca38df6867aebb58186aaeb68",
+      "component": "libffi8:amd64",
+      "version": "3.4.4-1",
+      "source_package": "libffi",
+      "source_version": "3.4.4-1",
+      "notices": "native-linux/libffi8-copyright.txt"
+    },
+    {
+      "file": "_internal/libfontconfig.so.1",
+      "sha256": "eba9fe8895df08cb98d6a294825132a52b65b53f4f1bce26bb3f6ee6ac6b16ec",
+      "component": "libfontconfig1:amd64",
+      "version": "2.14.1-4",
+      "source_package": "fontconfig",
+      "source_version": "2.14.1-4",
+      "notices": "native-linux/libfontconfig1-copyright.txt"
+    },
+    {
+      "file": "_internal/libfreetype.so.6",
+      "sha256": "5c691e2297772f84647dc07392a1a5d682ff4a190b057df34cd26bd2c4a27179",
+      "component": "libfreetype6:amd64",
+      "version": "2.12.1+dfsg-5+deb12u4",
+      "source_package": "freetype",
+      "source_version": "2.12.1+dfsg-5+deb12u4",
+      "notices": "native-linux/libfreetype6-copyright.txt"
+    },
+    {
+      "file": "_internal/libjpeg-77ae51ab.so.62.4.0",
+      "sha256": "62b943777f60e38f6dfca369c9698af2a6726061edde023d624cae1e01d188dd",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/liblcms2-e69eef39.so.2.0.16",
+      "sha256": "5104c248c14998b31be32b27540edd17ad695d84249c5f198f8f23d703b709ae",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/liblzma-13fa198c.so.5.4.5",
+      "sha256": "bf8841206ecdeda0b0f2b510361b3412c7f7aac91974ce5402972a75614c934d",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/liblzma.so.5",
+      "sha256": "5de60ec1bf90cd3d699188eb9ebb333c22b531394e0b030b55048edbd729ed17",
+      "component": "liblzma5:amd64",
+      "version": "5.4.1-1+deb12u2",
+      "source_package": "xz-utils",
+      "source_version": "5.4.1-1+deb12u2",
+      "notices": "native-linux/liblzma5-copyright.txt"
+    },
+    {
+      "file": "_internal/libmd.so.0",
+      "sha256": "9e8462f7650da0b39ecfe1680fa87fe393f0710b324250931ab36fa0135b14cc",
+      "component": "libmd0:amd64",
+      "version": "1.0.4-2",
+      "source_package": "libmd",
+      "source_version": "1.0.4-2",
+      "notices": "native-linux/libmd0-copyright.txt"
+    },
+    {
+      "file": "_internal/libopenjp2-05423b53.so",
+      "sha256": "2eba2aebb999a4de2cf541d27184273e9e76f5599ca6858915ea63bfb5bc3d8c",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libpng16.so.16",
+      "sha256": "8a6b5ae14e223d7c01bf09988ea9631c38fd5c898df6d330c343654b76414897",
+      "component": "libpng16-16:amd64",
+      "version": "1.6.39-2+deb12u6",
+      "source_package": "libpng1.6",
+      "source_version": "1.6.39-2+deb12u6",
+      "notices": "native-linux/libpng16-16-copyright.txt"
+    },
+    {
+      "file": "_internal/libpython3.11.so.1.0",
+      "sha256": "4283b6fabf8d8e8e5d031fdbb32beaa1b0f38e54846224df962a068d2406d6ed",
+      "component": "libpython3.11:amd64",
+      "version": "3.11.2-6+deb12u9",
+      "source_package": "python3.11",
+      "source_version": "3.11.2-6+deb12u9",
+      "notices": "native-linux/libpython3.11-copyright.txt"
+    },
+    {
+      "file": "_internal/libsharpyuv-898c0cb5.so.0.1.0",
+      "sha256": "6cb84e415687c46688c68315b768c338854f083a1ed710330f2abd72d63aeef2",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libssl.so.3",
+      "sha256": "cab3f5b0a1febd4a80db5319f3bca4a9378c797dc6e5dc8bce36a575eaa77e78",
+      "component": "libssl3:amd64",
+      "version": "3.0.22-1~deb12u2",
+      "source_package": "openssl",
+      "source_version": "3.0.22-1~deb12u2",
+      "notices": "native-linux/libssl3-copyright.txt"
+    },
+    {
+      "file": "_internal/libtcl8.6.so",
+      "sha256": "022f9e481fd90f4007f132c241ee2d2aabca1b340c3681be022ff68690291aac",
+      "component": "libtcl8.6:amd64",
+      "version": "8.6.13+dfsg-2",
+      "source_package": "tcl8.6",
+      "source_version": "8.6.13+dfsg-2",
+      "notices": "native-linux/libtcl8.6-copyright.txt"
+    },
+    {
+      "file": "_internal/libtiff-0a86184d.so.6.0.2",
+      "sha256": "13323459cd56d1b6e6248d2eaf6b906671595107ddb5495033208aeb5bdacd21",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libtk8.6.so",
+      "sha256": "67abed0cbae50d5159abf0a4f4d39a81dfcb2f07aae8ea20d789a7a261a61543",
+      "component": "libtk8.6:amd64",
+      "version": "8.6.13-2",
+      "source_package": "tk8.6",
+      "source_version": "8.6.13-2",
+      "notices": "native-linux/libtk8.6-copyright.txt"
+    },
+    {
+      "file": "_internal/libuuid.so.1",
+      "sha256": "25e918e1ea6d3d3758da1435adf98fb67a8156111c1878f5a135c1a8db77fac7",
+      "component": "libuuid1:amd64",
+      "version": "2.38.1-5+deb12u4",
+      "source_package": "util-linux",
+      "source_version": "2.38.1-5+deb12u4",
+      "notices": "native-linux/libuuid1-copyright.txt"
+    },
+    {
+      "file": "_internal/libwebp-2fd3cdca.so.7.1.9",
+      "sha256": "4181f98f98df6c076e8b6790e2840a9a9a085664432804ac2e82fbbb946f0767",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libwebpdemux-f2642bcc.so.2.0.15",
+      "sha256": "f37b7e5d40ce430a22ef195092d7f2b6d8678ca43f6e517e6fbe7ee9c0f50148",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libwebpmux-d524b4d5.so.3.1.0",
+      "sha256": "0271f471b019ab9ca403db84d9d046b7468f30de0177e99d766b6aefa9b9634a",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libxcb-b8a56d01.so.1.1.0",
+      "sha256": "633eef394415421c697c6b986ba99ade7f7c0364d5c8a90e3de01a44d8247f1b",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/libz.so.1",
+      "sha256": "ace5150912a174a4db94f1f8a92e201ded2cce24b50d535ef4617cb569efbb93",
+      "component": "zlib1g:amd64",
+      "version": "1:1.2.13.dfsg-1+deb12u1",
+      "source_package": "zlib",
+      "source_version": "1:1.2.13.dfsg-1+deb12u1",
+      "notices": "native-linux/zlib1g-copyright.txt"
+    },
+    {
+      "file": "_internal/pillow.libs/libXau-154567c4.so.6.0.0",
+      "sha256": "05484d24bf78cb8ed03169f1cb067204d829cb7af21de8820400d29d115e4320",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libjpeg-77ae51ab.so.62.4.0",
+      "sha256": "62b943777f60e38f6dfca369c9698af2a6726061edde023d624cae1e01d188dd",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/liblcms2-e69eef39.so.2.0.16",
+      "sha256": "5104c248c14998b31be32b27540edd17ad695d84249c5f198f8f23d703b709ae",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/liblzma-13fa198c.so.5.4.5",
+      "sha256": "bf8841206ecdeda0b0f2b510361b3412c7f7aac91974ce5402972a75614c934d",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libopenjp2-05423b53.so",
+      "sha256": "2eba2aebb999a4de2cf541d27184273e9e76f5599ca6858915ea63bfb5bc3d8c",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libsharpyuv-898c0cb5.so.0.1.0",
+      "sha256": "6cb84e415687c46688c68315b768c338854f083a1ed710330f2abd72d63aeef2",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libtiff-0a86184d.so.6.0.2",
+      "sha256": "13323459cd56d1b6e6248d2eaf6b906671595107ddb5495033208aeb5bdacd21",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libwebp-2fd3cdca.so.7.1.9",
+      "sha256": "4181f98f98df6c076e8b6790e2840a9a9a085664432804ac2e82fbbb946f0767",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libwebpdemux-f2642bcc.so.2.0.15",
+      "sha256": "f37b7e5d40ce430a22ef195092d7f2b6d8678ca43f6e517e6fbe7ee9c0f50148",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libwebpmux-d524b4d5.so.3.1.0",
+      "sha256": "0271f471b019ab9ca403db84d9d046b7468f30de0177e99d766b6aefa9b9634a",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    },
+    {
+      "file": "_internal/pillow.libs/libxcb-b8a56d01.so.1.1.0",
+      "sha256": "633eef394415421c697c6b986ba99ade7f7c0364d5c8a90e3de01a44d8247f1b",
+      "component": "Pillow 10.4.0 and its wheel libraries",
+      "notices": "Pillow-LICENSE"
+    }
+  ]
+}

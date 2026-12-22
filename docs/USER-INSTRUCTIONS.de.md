@@ -1,0 +1,49 @@
+# Benutzeranleitung (Deutsch)
+
+## Was diese App macht
+
+C.R.A.P. Covers ist ein Offline-Manager für Covergrafiken in Musikdateien. Die App läuft lokal auf deinem Computer und öffnet sich im Browser.
+
+## Grundablauf
+
+1. Ordner öffnen oder Dateien auswählen.
+2. Vorhandene Cover prüfen.
+3. Die zu ändernden Dateien anhaken und ein neues Bild auswählen.
+4. Änderungen prüfen.
+5. Änderungen anwenden.
+
+Backups sind standardmäßig aktiviert.
+
+## Schnellstart für Windows (x64)
+
+Lade die [Windows-Datei](../downloads/CRAPCovers-Windows-x64.exe?raw=1) herunter und öffne sie per Doppelklick. Auf allen Systemen wird ein moderner Browser benötigt.
+
+## Schnellstart für Linux (Debian 12+, amd64)
+
+1. Lade [crapcovers_2.1.6_amd64.deb](../downloads/crapcovers_2.1.6_amd64.deb?raw=1) herunter.
+2. Installiere mit: `sudo apt install ./crapcovers_2.1.6_amd64.deb`
+3. Starte über das Anwendungsmenü oder `/opt/crapcovers/crapcovers`.
+
+## Schnellstart (Python)
+
+1. Installiere Python 3.11 (oder Python 3.8.10 für ältere Windows-7-Kompatibilität).
+2. Im Projektordner:
+   - `python3 -m venv .venv` (Linux/macOS)
+   - `python -m venv .venv` (Windows)
+   - `.venv/bin/python -m pip install -r requirements.txt` (Linux/macOS)
+   - `.venv\Scripts\python -m pip install -r requirements.txt` (Windows)
+3. Starten:
+   - `.venv/bin/python -m crapcovers` (Linux/macOS)
+   - `.venv\Scripts\python -m crapcovers` (Windows)
+
+## Einstellungen und Sicherungen
+
+Unter **Info → Settings and backups** siehst du die tatsächlich verwendeten Pfade. Neue Installationen verwenden unter Windows `%LOCALAPPDATA%\CRAPCovers` und unter Linux `$XDG_DATA_HOME/crapcovers` (normalerweise `~/.local/share/crapcovers`). Nach einem Update bleibt das bisherige Profil erhalten. In `preferences.json` stehen Layouts, Skalierung, letzter Ordner und Sicherungseinstellungen. Im Unterordner `backups` liegen standardmäßig die Originaldateien und Informationen zur Wiederherstellung.
+
+**Apply** ändert die ausgewählten Musikdateien direkt. Unter **Backups & undo** kannst du den Sicherungsordner wechseln. Ältere Sicherungen bleiben im bisherigen Ordner. Hochgeladene Bilder und ungespeicherte Prüfergebnisse sind temporär.
+
+## Rückmeldungen und Zusammenarbeit
+
+Für Fehler und Wünsche kannst du [ein GitHub-Issue anlegen](https://github.com/TehStroj/CRAPCovers/issues/new). Nenne Version, Betriebssystem, Browser, Dateiformat und die Schritte zum Nachstellen. Entferne persönliche Daten. Für Codebeiträge erstelle einen Fork, speichere die Änderungen in einem eigenen Branch und öffne einen Pull Request mit Testhinweisen.
+
+Positive und negative Erfahrungen kannst du in **Discussions** teilen, sofern aktiviert, oder privat an [office@trappl.net](mailto:office@trappl.net) schicken. Auch Anfragen zu Kooperationen, gegenseitigen Links zu verwandter Software, Sponsoring und Werbung in der App oder auf der Website sind per E-Mail willkommen.

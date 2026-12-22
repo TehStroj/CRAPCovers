@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==68.2.2", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crapcovers"
+version = "2.1.6"
+description = "C.R.A.P. Covers: offline, conservative album artwork manager"
+requires-python = ">=3.8"
+license = {text = "GPL-3.0-or-later"}
+dependencies = ["mutagen==1.47.0", "Pillow==10.4.0; python_version >= '3.9'", "Pillow==9.5.0; python_version < '3.9'"]
+
+[project.scripts]
+crapcovers = "crapcovers.__main__:main"
+
+[tool.setuptools]
+packages = ["crapcovers"]
+
+[tool.setuptools.package-data]
+crapcovers = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

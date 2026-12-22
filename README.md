@@ -5,7 +5,7 @@
   <p><a href="https://crap.co.at/covers">Website</a> · <a href="https://crap.co.at/docs/covers">Website Documentation</a> · <a href="docs/USER-INSTRUCTIONS.en.md">English setup notes</a> · <a href="docs/USER-INSTRUCTIONS.de.md">Deutsche Installationshinweise</a> · <a href="docs/USER-INSTRUCTIONS.nl.md">Nederlandse installatie-instructies</a></p>
 </div>
 
-Inspect the artwork in your music files and add or replace covers for a track, an album or an artist’s entire collection. Resize images, convert formats, add multiple pictures where the tag format supports them and reclaim unused tag space.
+Inspect the artwork in your music files and add or replace covers for a track, an album, an artist’s whole folder or entire parts of Your collection. Resize images, convert formats, add multiple pictures where the tag format supports them and reclaim unused tag space.
 
 C.R.A.P. Covers verifies the audio in a temporary copy before replacing each file. It compares audio data without re-encoding it. **Automatic backups are on by default.** Restore originals in **Backups & undo**.
 
@@ -15,7 +15,7 @@ C.R.A.P. Covers verifies the audio in a temporary copy before replacing each fil
 
 ## Get started · 2.1.6
 
-**The app works offline.** Download a package on another computer and transfer it to your offline machine. The interface opens in your browser and connects to a local HTTP server on the same computer. There is no telemetry. Your music and images stay on your device.
+**The app works offline.** It can run on online and offline machines with no difference in functionality or feature set. For offline usage, download a package on another computer and transfer it to your offline machine. The tool starts a local HTTP server and the interface opens in your browser, connecting to that local server on the Your computer. There is no telemetry. Your music and images stay on your device.
 
 | System | Download | Size | Start |
 | --- | --- | --- | --- |

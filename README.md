@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/crap-covers-transparent.png" alt="C.R.A.P. Covers" width="100%">
-  <h1>C.R.A.P. Covers</h1>
-  <p><strong>Comprehensive Record Artwork Pilot</strong></p>
+  <h1><strong>Comprehensive Record Artwork Pilot</strong></h1>  
+  <h3>by</h3><img src="assets/wordmark.png" alt="C.R.A.P. Software" width="200"><hr>
   <p><a href="https://crap.co.at/covers">Website</a> · <a href="https://crap.co.at/docs/covers">Website Documentation</a> · <a href="docs/USER-INSTRUCTIONS.en.md">English setup notes</a> · <a href="docs/USER-INSTRUCTIONS.de.md">Deutsche Installationshinweise</a> · <a href="docs/USER-INSTRUCTIONS.nl.md">Nederlandse installatie-instructies</a></p>
 </div>
 

@@ -1,0 +1,9 @@
+# Count the source code, excluding third-party notices and generated downloads.
+licenses/** linguist-vendored
+downloads/linux-notices/** linguist-vendored
+downloads/source-dependencies/** linguist-vendored
+downloads/Install-Covers*.sh linguist-generated -text
+downloads/Install-Covers-*.sh -diff
+downloads/PKGBUILD linguist-generated -text
+*.rtf -text
+scripts/linux_installer.sh.in text eol=lf

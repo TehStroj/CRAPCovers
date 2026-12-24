@@ -2,7 +2,6 @@ import argparse
 import json
 import signal
 import shutil
-import subprocess
 import sys
 import threading
 import webbrowser
@@ -30,95 +29,50 @@ def _picker_icon():
     ) if candidate.is_file()), None)
 
 
-def _linux_native_picker(mode, initial_dir):
-    directory = _dialog_initial_dir(initial_dir)
-    icon_path = _picker_icon()
-    window_icon = str(icon_path) if icon_path else 'crapcovers'
-    icon_name = 'crapcovers'
-    icon_token = icon_name if Path('/opt/crapcovers/icon.png').is_file() else window_icon
-    active_window = ''
-    if shutil.which('xprop'):
-        completed = subprocess.run(['xprop', '-root', '_NET_ACTIVE_WINDOW'], stdout=subprocess.PIPE,
-                                   stderr=subprocess.DEVNULL, text=True, check=False)
-        if completed.returncode == 0:
-            parts = completed.stdout.strip().rsplit(' ', 1)
-            if parts and parts[-1].startswith('0x') and parts[-1] != '0x0':
-                try:
-                    active_window = str(int(parts[-1], 16))
-                except ValueError:
-                    active_window = ''
-    if shutil.which('zenity'):
-        title = 'Choose an album or collection' if mode == 'folder' else 'Choose music files'
-        args = ['zenity', '--class=crapcovers', '--name=C.R.A.P. Covers', '--file-selection',
-                '--title', title, '--filename', directory.rstrip('/') + '/', '--modal',
-                '--window-icon', icon_token]
-        if active_window:
-            args += ['--attach', active_window]
-        if mode == 'folder':
-            args.append('--directory')
-        else:
-            args += ['--multiple', '--separator=\n']
-        completed = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
-        if completed.returncode == 1:
-            return {'folder': ''} if mode == 'folder' else {'paths': []}
-        if completed.returncode:
-            message = completed.stderr.strip() or 'Native picker unavailable.'
-            raise RuntimeError(message)
-        lines = [line for line in completed.stdout.splitlines() if line.strip()]
-        if mode == 'folder':
-            return {'folder': lines[0] if lines else ''}
-        return {'paths': lines}
-    if shutil.which('kdialog'):
-        if mode == 'folder':
-            args = ['kdialog', '--title', 'C.R.A.P. Covers', '--icon', icon_token, '--getexistingdirectory', directory]
-        else:
-            args = ['kdialog', '--title', 'C.R.A.P. Covers', '--icon', icon_token, '--getopenfilename', directory, '*.mp3 *.ogg *.oga *.opus *.m4a *.flac *.mpc|Music files', '--multiple', '--separate-output']
-        if active_window:
-            args += ['--attach', active_window]
-        completed = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
-        if completed.returncode in (0, 1):
-            lines = [line for line in completed.stdout.splitlines() if line.strip()]
-            if mode == 'folder':
-                return {'folder': lines[0] if lines else ''}
-            return {'paths': lines}
-        message = completed.stderr.strip() or 'Native picker unavailable.'
-        raise RuntimeError(message)
-    return None
-
-
 def picker(mode, initial_dir=None):
     if sys.platform == 'win32':
         from .windows_picker import pick
-        result = pick(mode, initial_dir)
+        return pick(mode, initial_dir)
+    directory = _dialog_initial_dir(initial_dir)
+    if sys.platform.startswith('linux'):
+        from .linux_desktop import pick
+        return pick(mode, directory, _picker_icon(), _tk_picker)
+    return _tk_picker(mode, directory)
+
+
+def _tk_picker(mode, directory):
+    import tkinter as tk
+    from tkinter import filedialog
+    icon_path = _picker_icon()
+    root = tk.Tk()
+    if icon_path and icon_path.is_file():
+        image = tk.PhotoImage(file=str(icon_path))
+        root.iconphoto(True, image)
+        root._icon_image = image
+    root.withdraw()
+    root.deiconify()
+    root.lift()
+    root.attributes('-topmost', True)
+    root.update_idletasks()
+    root.after(100, lambda: root.attributes('-topmost', False))
+    root.focus_force()
+    root.withdraw()
+    if mode == 'files':
+        paths = filedialog.askopenfilenames(parent=root, initialdir=directory, title='Choose music files', filetypes=[('Music files', '*.mp3 *.ogg *.oga *.opus *.m4a *.flac *.mpc'), ('All files', '*')])
+        result = {'paths': list(paths)}
     else:
-        if sys.platform.startswith('linux'):
-            native = _linux_native_picker(mode, initial_dir)
-            if native is not None:
-                return native
-        import tkinter as tk
-        from tkinter import filedialog
-        icon_path = _picker_icon()
-        root = tk.Tk()
-        if icon_path and icon_path.is_file():
-            image = tk.PhotoImage(file=str(icon_path))
-            root.iconphoto(True, image)
-            root._icon_image = image
-        root.withdraw()
-        root.deiconify()
-        root.lift()
-        root.attributes('-topmost', True)
-        root.update_idletasks()
-        root.after(100, lambda: root.attributes('-topmost', False))
-        root.focus_force()
-        root.withdraw()
-        directory = _dialog_initial_dir(initial_dir)
-        if mode == 'files':
-            paths = filedialog.askopenfilenames(parent=root, initialdir=directory, title='Choose music files', filetypes=[('Music files', '*.mp3 *.ogg *.oga *.opus *.m4a *.flac *.mpc'), ('All files', '*')])
-            result = {'paths': list(paths)}
-        else:
-            result = {'folder': filedialog.askdirectory(parent=root, initialdir=directory, title='Choose an album or collection', mustexist=True)}
-        root.destroy()
+        result = {'folder': filedialog.askdirectory(parent=root, initialdir=directory, title='Choose an album or collection', mustexist=True)}
+    root.destroy()
     return result
+
+
+def launch_browser(url):
+    if sys.platform.startswith('linux'):
+        from .linux_desktop import open_target
+        if not open_target(url, browser=True) and sys.stdout is not None:
+            print('Could not launch the browser. Open the local session URL above.', flush=True)
+    else:
+        webbrowser.open(url)
 
 
 def main():
@@ -155,7 +109,7 @@ def main():
         print(server.url, flush=True)
         print('Keep this process running. Press Ctrl+C to stop.', flush=True)
     if not args.no_browser:
-        threading.Timer(0.5, lambda: webbrowser.open(server.url)).start()
+        threading.Timer(0.5, launch_browser, args=(server.url,)).start()
     try:
         server.serve_forever(poll_interval=0.3)
     except KeyboardInterrupt:

@@ -5,7 +5,6 @@ import math
 import os
 import shutil
 import stat
-import subprocess
 import tempfile
 import threading
 import time
@@ -18,6 +17,7 @@ from .folders import FolderSelection, root_folder, selected_files, child_folder
 from .inventory import ArtworkInventory
 
 
+ROW_HEIGHT_MIN, ROW_HEIGHT_MAX = 220, 10_000
 WORKSPACE_DEFAULTS = {'top_split': 32, 'bottom_split': 50, 'top_height': None,
                       'bottom_height': None, 'auto_inspect': False, 'layout': None,
                       'page_scroll_enabled': False, 'page_scroll_width': 48,
@@ -40,7 +40,7 @@ def workspace_rows(rows):
                        or not 0 < size <= 100 for size in sizes)
                 or not math.isclose(sum(sizes), 100, abs_tol=0.00001)
                 or type(height) not in (int, float) or not math.isfinite(height)
-                or not 220 <= height <= 2400):
+                or not ROW_HEIGHT_MIN <= height <= ROW_HEIGHT_MAX):
             raise UnsafeFile('Invalid workspace row sizes or panels.')
         panels.extend(names)
         result.append({'panels': list(names), 'sizes': list(sizes), 'height': height})
@@ -93,7 +93,7 @@ def workspace_options(values, previous=None):
             valid = True
         else:
             minimum, maximum = ((24, 240) if key in ('page_scroll_width', 'page_scroll_left_width') else
-                                (10, 90) if key.endswith('_split') else (220, 2400))
+                                (10, 90) if key.endswith('_split') else (ROW_HEIGHT_MIN, ROW_HEIGHT_MAX))
             valid = (type(value) in (int, float) and math.isfinite(value)
                      and minimum <= value <= maximum)
         if not valid:
@@ -663,10 +663,9 @@ class Library:
         if os.name == 'nt':
             os.startfile(str(self.backups_dir))
         else:
-            opener = shutil.which('xdg-open')
-            if not opener:
+            from .linux_desktop import open_target
+            if not open_target(self.backups_dir):
                 raise UnsafeFile('File manager unavailable. Open the displayed backup path manually.')
-            subprocess.Popen([opener, str(self.backups_dir)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return {'ok': True}
 
     def restore(self, backup_id):

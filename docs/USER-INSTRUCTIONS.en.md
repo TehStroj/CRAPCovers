@@ -18,11 +18,17 @@ Backups are enabled by default.
 
 Download the [Windows executable](../downloads/CRAPCovers-Windows-x64.exe?raw=1) and double-click it. A modern browser is required on all systems.
 
-## Linux quick start (Debian 12+, amd64)
+## Linux quick start
 
-1. Download [crapcovers_2.1.6_amd64.deb](../downloads/crapcovers_2.1.6_amd64.deb?raw=1).
-2. Install: `sudo apt install ./crapcovers_2.1.6_amd64.deb`
-3. Start from application menu or `/opt/crapcovers/crapcovers`.
+Use a 64-bit desktop, glibc 2.35 or later and a current browser. Close Covers before an update.
+
+1. Choose the [DEB for Debian, Ubuntu and Mint](../downloads/crapcovers_2.2.0_amd64.deb?raw=1), [Fedora RPM](../downloads/crapcovers-2.2.0-1.x86_64.rpm?raw=1) or [Arch package](../downloads/crapcovers-2.2.0-1-x86_64.pkg.tar.zst?raw=1) for x86-64. On Raspberry Pi OS 64-bit, use the [arm64 DEB](../downloads/crapcovers_2.2.0_arm64.deb?raw=1).
+2. Open the package with your package manager and confirm installation. On the Pi, right-click and choose **Install Package**.
+3. Start **C.R.A.P. Covers** from the applications menu.
+
+**Offline** · If the installer asks for internet or closes, save the matching [standalone script](../downloads/README.md#offline-installers) to your home folder. Allow execution in **Properties → Permissions** and choose **Run** or **Run in Terminal**. Confirm and enter your password if asked. This worked on Ubuntu 22.04 and Fedora 45. The required libraries must be installed.
+
+**Without installation** · On x86-64, extract the [portable archive](../downloads/crapcovers-2.2.0-linux-x86_64.tar.gz?raw=1) and launch `crapcovers` inside it. Keep the folder intact. [Manual extraction](../downloads/README.md#without-installation) also works for a DEB or RPM.
 
 ## Quick start (Python)
 

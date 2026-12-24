@@ -15,7 +15,7 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def collect(bundle, output):
+def collect(bundle, output, expat=None):
     bundle, output = Path(bundle), Path(output)
     destination = output / 'native-linux'
     destination.mkdir(parents=True, exist_ok=True)
@@ -37,7 +37,14 @@ def collect(bundle, output):
     for binary in sorted(p for p in bundle.rglob('*') if p.is_file() and '.so' in p.name):
         checksum = sha256(binary)
         record = {'file': str(binary.relative_to(bundle)), 'sha256': checksum}
-        if any(sha256(path) == checksum for path in pillow_files.get(binary.name, [])):
+        if expat and binary.name == 'libexpat.so.1':
+            from linux_release import EXPAT_VERSION, EXPAT_SHA256, EXPAT_URL
+            if sha256(expat) != checksum:
+                raise RuntimeError('Unexpected Expat binary')
+            shutil.copyfile(Path(__file__).resolve().parents[1]/'build/expat/COPYING', destination/'expat-COPYING.txt')
+            record.update(component='Expat', version=EXPAT_VERSION, source_url=EXPAT_URL,
+                          source_sha256=EXPAT_SHA256, notices='native-linux/expat-COPYING.txt')
+        elif any(sha256(path) == checksum for path in pillow_files.get(binary.name, [])):
             record.update(component='Pillow '+pillow.version+' and its wheel libraries', notices='Pillow-LICENSE')
         elif (python_extensions / binary.name).is_file() and sha256(python_extensions / binary.name) == checksum:
             record.update(component='CPython '+sys.version.split()[0], notices='PYTHON-LICENSE.txt')
@@ -72,7 +79,7 @@ def collect(bundle, output):
         manifest.append(record)
     (destination / 'manifest.json').write_text(json.dumps({'schema':1, 'libraries':manifest}, indent=2)+'\n')
     (destination / 'README.md').write_text(
-        'These are unmodified copyright files for the exact Debian packages from which bundled native libraries were copied. '
+        'These are the copyright files for bundled Debian libraries and the source-built Expat library when present. '
         'The manifest records their hashes and package/source versions. Pillow wheel libraries are covered by Pillow-LICENSE; '
         'CPython extensions by PYTHON-LICENSE.txt. Full referenced common-license texts are copied here as well. '
         'File-specific licenses apply: GPL/LGPL notices for build tools elsewhere in an upstream source package do not automatically license every runtime library under GPL/LGPL.\n\n'

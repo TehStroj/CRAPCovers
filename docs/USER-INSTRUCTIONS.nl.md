@@ -18,11 +18,17 @@ Back-ups staan standaard aan.
 
 Download het [Windows-programma](../downloads/CRAPCovers-Windows-x64.exe?raw=1) en dubbelklik erop. Op alle systemen is een moderne browser nodig.
 
-## Snel aan de slag met Linux (Debian 12+, amd64)
+## Snel aan de slag met Linux
 
-1. Download [crapcovers_2.1.6_amd64.deb](../downloads/crapcovers_2.1.6_amd64.deb?raw=1).
-2. Installeer: `sudo apt install ./crapcovers_2.1.6_amd64.deb`
-3. Start via het applicatiemenu of `/opt/crapcovers/crapcovers`.
+Je hebt een 64-bits desktop, glibc 2.35 of hoger en een recente browser nodig. Sluit Covers voordat je een update installeert.
+
+1. Kies voor x86-64 het [DEB-pakket voor Debian, Ubuntu en Mint](../downloads/crapcovers_2.2.0_amd64.deb?raw=1), het [RPM-pakket voor Fedora](../downloads/crapcovers-2.2.0-1.x86_64.rpm?raw=1) of het [Arch-pakket](../downloads/crapcovers-2.2.0-1-x86_64.pkg.tar.zst?raw=1). Gebruik voor de 64-bits versie van Raspberry Pi OS het [arm64-DEB-pakket](../downloads/crapcovers_2.2.0_arm64.deb?raw=1).
+2. Open het pakket met je pakketbeheerder en bevestig de installatie. Klik op de Pi met de rechtermuisknop en kies **Pakket installeren**.
+3. Start **C.R.A.P. Covers** via het toepassingenmenu.
+
+**Offline** · Vraagt de pakketbeheerder om internet of sluit hij vanzelf? Sla het juiste [installatiescript](../downloads/README.md#offline-installers) op in je persoonlijke map. Sta onder **Eigenschappen → Rechten** toe dat het bestand als programma wordt uitgevoerd. Kies **Uitvoeren** of **Uitvoeren in terminal**, bevestig en voer zo nodig je wachtwoord in. Dit werkte op Ubuntu 22.04 en Fedora 45. De vereiste systeembibliotheken moeten al geïnstalleerd zijn.
+
+**Zonder installatie** · Pak op x86-64 het [draagbare archief](../downloads/crapcovers-2.2.0-linux-x86_64.tar.gz?raw=1) uit en start `crapcovers` in die map. Houd alle bestanden bij elkaar. Je kunt ook de inhoud van een DEB of RPM uitpakken en daarin `opt/crapcovers/crapcovers` starten. Er wordt dan geen menu-item aangemaakt.
 
 ## Snelle start (Python)
 

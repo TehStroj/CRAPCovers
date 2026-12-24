@@ -5,7 +5,7 @@
   <p><a href="https://crap.co.at/covers">Website</a> · <a href="https://crap.co.at/docs/covers">Website Documentation</a> · <a href="docs/USER-INSTRUCTIONS.en.md">English setup notes</a> · <a href="docs/USER-INSTRUCTIONS.de.md">Deutsche Installationshinweise</a> · <a href="docs/USER-INSTRUCTIONS.nl.md">Nederlandse installatie-instructies</a></p>
 </div>
 
-Inspect the artwork in your music files and add or replace covers for a track, an album, an artist’s whole folder or entire parts of Your collection. Resize images, convert formats, add multiple pictures where the tag format supports them and reclaim unused tag space.
+Inspect the artwork in your music files and add or replace covers for a track, an album, an artist’s whole folder or several folders in your collection. Resize images, convert formats, add multiple pictures where the tag format supports them and reclaim unused tag space.
 
 C.R.A.P. Covers verifies the audio in a temporary copy before replacing each file. It compares audio data without re-encoding it. **Automatic backups are on by default.** Restore originals in **Backups & undo**.
 
@@ -13,30 +13,30 @@ C.R.A.P. Covers verifies the audio in a temporary copy before replacing each fil
 
 **Supported artwork file formats** include JPEG and PNG, with RGB JPEG available for compatibility.
 
-## Get started · 2.1.6
+## Get started · 2.2.0
 
-**The app works offline.** It can run on online and offline machines with no difference in functionality or feature set. For offline usage, download a package on another computer and transfer it to your offline machine. The tool starts a local HTTP server and the interface opens in your browser, connecting to that local server on the Your computer. There is no telemetry. Your music and images stay on your device.
+**The app works offline.** The same features are available with or without internet. Download a package on another computer if needed. The interface opens in your browser and connects to a local HTTP server on your computer. Your music and images stay on your device. There is no telemetry.
 
-| System | Download | Size | Start |
-| --- | --- | --- | --- |
-| Windows 7 SP1, 10 or 11 · x64 | [Windows EXE](downloads/CRAPCovers-Windows-x64.exe?raw=1) | About 9 MB. | Save the file and double-click it. No installation is needed. |
-| Debian 12 or later · amd64 | [Debian package](downloads/crapcovers_2.1.6_amd64.deb?raw=1) | About 14 MB download, 44 MB installed. | Install with your package manager or run the command below in your download folder, then open **C.R.A.P. Covers** from the applications menu. |
+**New in [2.2.0](https://github.com/TehStroj/CRAPCovers/releases/tag/v2.2.0)** · More Linux packages, desktop-aware file pickers and smoother resizing. Put page scroll strips on either side or both, and set each row as high as 10,000 px.
 
-```sh
-sudo apt install ./crapcovers_2.1.6_amd64.deb
-```
+| System | Download | Start |
+| --- | --- | --- |
+| Windows 7 SP1, 10 or 11 · x64 | [Windows EXE](downloads/CRAPCovers-Windows-x64.exe?raw=1) | Double-click the EXE. No installation needed. |
+| Debian 12+, Ubuntu 22.04+, Mint 21+ · x86-64 | [DEB](downloads/crapcovers_2.2.0_amd64.deb?raw=1) | Open in your package manager. |
+| Fedora · x86-64 | [RPM](downloads/crapcovers-2.2.0-1.x86_64.rpm?raw=1) | Open in your package manager. |
+| Arch Linux · x86-64 | [pacman package](downloads/crapcovers-2.2.0-1-x86_64.pkg.tar.zst?raw=1) | Install with pacman or use the offline installer. |
+| Raspberry Pi OS · 64-bit desktop, Bookworm or newer | [arm64 DEB](downloads/crapcovers_2.2.0_arm64.deb?raw=1) | Right-click → **Install Package**. |
+| Portable Linux · x86-64 | [tar.gz](downloads/crapcovers-2.2.0-linux-x86_64.tar.gz?raw=1) | Extract the whole folder and run `crapcovers` inside it. |
 
-Both packages include Python and the application dependencies. You need a compatible browser with modern JavaScript. On Windows 7, use a browser that still runs on that system, such as <a href="https://www.firefox.com/de/download/all/desktop-esr/" target="_blank">Firefox 115 ESR</a>, <a href="https://github.com/win32ss/supermium/" target="_blank">Supermium</a>, or Chrome 109. The Windows executable is unsigned. Version 2.1.6 is the first public release. It ran on Linux Mint, Windows 7 and Windows 10, and was also tested under Wine. Windows 11 is a compatibility target and has not been tested on a native machine.
+All packages include Python. Use a graphical desktop and a compatible browser. Linux requires glibc 2.35 or later. Windows 11 is a target with native testing still open. On Windows 7 use a compatible browser such as Firefox 115 ESR, Supermium or Chrome 109. The packages are unsigned.
 
-[SHA-256 checksums](downloads/SHA256SUMS.txt) · [Windows ZIP](downloads/CRAPCovers-Windows-x64.zip?raw=1) · [Debian ZIP](downloads/crapcovers_2.1.6_amd64.zip?raw=1)
+**Installing Linux offline?** Some desktop installers try to contact repositories. On Ubuntu 22.04 and Fedora 45 the [standalone offline installers](downloads/README.md#offline-installers) worked when the desktop installer did not. They include the package and need no typed commands. Open **C.R.A.P. Covers** from the applications menu after installation.
+
+[All downloads and alternatives](downloads/README.md) · [SHA-256 checksums](downloads/SHA256SUMS.txt) · [Earlier releases](https://github.com/TehStroj/CRAPCovers/releases)
 
 ### Updating
 
-Close the running app with **×** before updating.
-
-- **Windows** — Replace the EXE with the newer file.
-- **Linux** — Install the newer DEB with your package manager to upgrade the existing installation.
-- **Source** — Replace the `crapcovers/` folder with the new version and install any updated dependencies from the matching `requirements.txt`.
+Close the running app with **×** before updating. Replace the Windows EXE, install the newer Linux package over the existing one, or unpack the portable version into a fresh folder. For source installs, replace the `crapcovers/` folder and install any updated dependencies from the matching `requirements.txt`. Existing settings and backups stay in your profile.
 
 ![The workspace shows existing artwork in the same folder alongside the proposed cover](docs/collection.png)
 
@@ -60,7 +60,7 @@ Expand the folder tree and check the folders you want. Uncheck any subfolders to
 <details>
 <summary>Adjust the workspace to your screen</summary>
 
-Choose **Edit layout** to set the window scale, arrange panels and resize rows. Hold a row divider near the bottom of the window to extend it beyond the visible area. Drag the thin scrollbars inside panels to move through their contents. Press Enter to confirm a preset name, then save the layout to keep it.
+Choose **Edit layout** to set the window scale, arrange panels and resize rows. Choose **Page scroll strips** to scroll the whole workspace from the left, right or both sides. Adjust each width independently. Drag a row divider into the striped space to resize beyond the visible area, or enter a height from 220 to 10,000 px. Drag the thin scrollbars inside panels to move through their contents. Press Enter to confirm a preset name, then save the layout to keep it.
 
 ![Panel positions, row heights and page scroll controls](docs/layout-editor.png)
 </details>
@@ -80,9 +80,9 @@ The file `preferences.json` holds your saved layouts, window scale, last folder 
 
 ## Feedback and collaboration
 
-Tell us what went well or where you got stuck. To report a bug or request a feature, sign in to GitHub and [open an issue](https://github.com/TehStroj/CRAPCovers/issues/new). Include your app version, operating system, browser, file format, steps and expected result. Remove personal paths and private material before posting.
+We welcome reports from other distributions and desktops, including successful installs. On Linux, tell us the distribution and version, desktop, X11 or Wayland if known, and which download you used. To report a bug or request a feature, sign in to GitHub and [open an issue](https://github.com/TehStroj/CRAPCovers/issues/new). Include your app version, operating system, browser, file format, steps and expected result. Remove personal paths and private material before posting.
 
-For a code change, fork the repository, commit your change on a branch and open a pull request describing how you tested it. Start a conversation in **Discussions** if enabled, or send a private message to [office@trappl.net](mailto:office@trappl.net). Use email for cross-links with related software, cooperation, sponsorship or advertising enquiries for the app or website.
+For a code change, fork the repository, commit your change on a branch and open a pull request describing how you tested it. Send a private message to [office@trappl.net](mailto:office@trappl.net). Use email for cross-links with related software, cooperation, sponsorship or advertising enquiries for the app or website.
 
 ## Run from source
 
@@ -104,7 +104,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m crapcovers
 ```
 
-For native builds, install [build dependencies](requirements-build.txt) in the same environment and run `python scripts/build.py` with that environment active. Use `--deb` on Debian with Tk, binutils and dpkg installed. Windows builds download and verify the Microsoft SDK runtime files.
+For native builds, install the pinned dependencies from `requirements-build.txt` and run `python scripts/build.py`. Windows builds download and verify the Microsoft SDK runtime files. For Linux packaging see the [build notes](docs/BUILD.md).
 
 ## License
 

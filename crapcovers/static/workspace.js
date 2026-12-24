@@ -1,17 +1,20 @@
 'use strict';
 
 // Loaded before app.js; existing panel nodes are moved, never recreated.
+const rowHeightMin=220, rowHeightMax=10000;
 const workspaceSpace=Math.max(570,window.innerHeight-132);
-const workspaceDefaults={top_split:32,bottom_split:50,top_height:Math.round(workspaceSpace*.42),bottom_height:Math.round(workspaceSpace*.58),auto_inspect:false,layout:null,page_scroll_enabled:false,page_scroll_width:48,page_scroll_side:'right',page_scroll_left_width:48,layout_presets:[],ui_scale:100};
+const workspaceDefaults={top_split:32,bottom_split:50,top_height:Math.min(rowHeightMax,Math.round(workspaceSpace*.42)),bottom_height:Math.min(rowHeightMax,Math.round(workspaceSpace*.58)),auto_inspect:false,layout:null,page_scroll_enabled:false,page_scroll_width:48,page_scroll_side:'right',page_scroll_left_width:48,layout_presets:[],ui_scale:100};
 const workspaceSettings={...workspaceDefaults};
 const workspacePanels={folders:'Folders',collection:'Workspace',inspector:'Artwork inspector',editor:'New Artwork'};
 const workspaceElement=document.getElementById('workspace');
+const rowDragDistance=120, rowDragSlack=60; // Viewport pixels from the press point to full speed.
+workspaceElement.style.setProperty('--row-drag-distance',rowDragDistance+'px');
 const workspaceNodes={folders:document.getElementById('folder-panel'),collection:document.getElementById('library-panel'),inspector:document.getElementById('inspector-panel'),editor:document.getElementById('editor-panel')};
 const clampWorkspace=(value,low,high)=>Math.max(low,Math.min(high,value));
 const cloneLayout=layout=>layout.map(row=>({panels:[...row.panels],sizes:[...row.sizes],height:row.height}));
 const clonePresets=presets=>presets.map(preset=>({id:preset.id,name:preset.name,layout:cloneLayout(preset.layout),ui_scale:preset.ui_scale}));
 let workspaceLoaded=false,workspaceDirty=false,workspaceSave=Promise.resolve(),layoutEditing=false,layoutSnapshot=null,layoutSaving=false;
-let workspaceRows=[],layoutDrag=null;
+let workspaceRows=[],layoutDrag=null,dragSpaceReturn=null;
 function uiScaleFactor(){return clampWorkspace(Number(workspaceSettings.ui_scale)||100,80,150)/100;}
 function applyUiScale(){
  const factor=uiScaleFactor();
@@ -120,9 +123,11 @@ function renderWorkspaceRows(){
   height.setAttribute('role','separator');height.setAttribute('aria-orientation','horizontal');height.setAttribute('aria-label','Resize row '+(index+1)+' height');height.setAttribute('aria-controls',box.id);
   connectLayoutSizer(height,row);fragment.append(box,height);workspaceRows.push({row,box,columns,height});
  });
+ fragment.append(layoutElement('div','row-drag-space','Drag the divider above toward the bottom edge to extend the last row.'));
  workspaceElement.replaceChildren(fragment);applyWorkspaceLayout();
 }
 function applyWorkspaceLayout(){
+ if(dragSpaceReturn){dragSpaceReturn.cancel();dragSpaceReturn=null;}
  applyPageScrollStrip();
  workspaceRows.forEach(({row,box,columns,height},index)=>{
   const stacked=window.innerWidth<=760||row.panels.length>1&&((workspaceElement.clientWidth-9*(row.panels.length-1))/row.panels.length<220||row.sizes.some(size=>(workspaceElement.clientWidth-9*(row.panels.length-1))*size/100<180));
@@ -133,7 +138,7 @@ function applyWorkspaceLayout(){
    handle.setAttribute('aria-valuemin',Math.ceil(minimum));handle.setAttribute('aria-valuemax',Math.floor(pair-minimum));handle.setAttribute('aria-valuenow',Math.round(row.sizes[column]));handle.setAttribute('aria-valuetext',Math.round(row.sizes[column])+' percent of row');
    handle.tabIndex=layoutEditing&&!stacked?0:-1;handle.setAttribute('aria-disabled',String(!layoutEditing||stacked));
   });
-  height.setAttribute('aria-valuemin','220');height.setAttribute('aria-valuemax','2400');height.setAttribute('aria-valuenow',row.height);height.setAttribute('aria-valuetext',Math.round(row.height)+' pixels');height.tabIndex=layoutEditing?0:-1;height.setAttribute('aria-disabled',String(!layoutEditing));
+  height.setAttribute('aria-valuemin',rowHeightMin);height.setAttribute('aria-valuemax',rowHeightMax);height.setAttribute('aria-valuenow',row.height);height.setAttribute('aria-valuetext',Math.round(row.height)+' pixels');height.tabIndex=layoutEditing?0:-1;height.setAttribute('aria-disabled',String(!layoutEditing));
   const input=document.getElementById('layout-height-'+index);if(input&&document.activeElement!==input)input.value=row.height;
  });
  if(layoutEditing)syncPresetSelection();
@@ -204,8 +209,8 @@ function renderLayoutControls(){
  }
  const heights=document.getElementById('layout-row-settings');heights.replaceChildren();
  workspaceSettings.layout.forEach((row,index)=>{
-  const label=layoutElement('label',null,'Row '+(index+1)+' height (px) '),input=layoutElement('input');input.id='layout-height-'+index;input.type='number';input.min=220;input.max=2400;input.step=10;input.value=row.height;
-  input.onchange=()=>{const height=Number(input.value);if(!Number.isFinite(height)||height<220||height>2400){input.value=row.height;toast('Enter a row height between 220 and 2400 pixels.',true);return;}row.height=height;workspaceDirty=true;applyWorkspaceLayout();};
+  const label=layoutElement('label',null,'Row '+(index+1)+' height (px) '),input=layoutElement('input');input.id='layout-height-'+index;input.type='number';input.min=rowHeightMin;input.max=rowHeightMax;input.step=10;input.value=row.height;
+  input.onchange=()=>{const height=Number(input.value);if(!Number.isFinite(height)||height<rowHeightMin||height>rowHeightMax){input.value=row.height;toast(`Enter a row height between ${rowHeightMin} and ${rowHeightMax} pixels.`,true);return;}row.height=height;workspaceDirty=true;applyWorkspaceLayout();};
   input.onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();input.blur();}};label.append(input);heights.append(label);
  });
  const preset=document.getElementById('layout-preset');
@@ -284,20 +289,19 @@ function connectLayoutSizer(handle,row,column){
   if(horizontal){
    const pair=start.sizes[column]+start.sizes[column+1],minimum=Math.min(pair/2,220/start.width*100),left=clampWorkspace(start.sizes[column]+delta/start.width*100,minimum,pair-minimum);
    row.sizes[column]=left;row.sizes[column+1]=pair-left;
-  }else{
-   const target=Math.round(clampWorkspace(start.height+delta,220,2400));
-   if(start.pointer==null)row.height=target;
-   else{
-    const previous=row.height,step=target<previous?10:18;
-    row.height=previous+Math.sign(target-previous)*Math.min(step,Math.abs(target-previous));
-   }
-  }
+  }else row.height=Math.round(clampWorkspace(start.height+delta,rowHeightMin,rowHeightMax));
   workspaceDirty=true;applyWorkspaceLayout();
  }
- // Pointer coordinates and page scroll are viewport pixels. Row heights
- // are measured before the shell's scale transform.
- function resizeRow(scrollY){
-  change((lastY+scrollY-start.pageY)/start.scale);
+ function resizeRow(){
+  // Shrinking a page at its end can force scrollY upwards. Only count
+  // deliberate edge scrolling, never feed that correction back into height.
+  const travel=lastY-start.y+start.scrolled;
+  // Give small corrections room to follow the pointer. Once the first
+  // 60px are used, let the page actually contract under the viewport.
+  const excess=Math.min(0,lastY-start.y+rowDragSlack);
+  workspaceElement.style.minHeight=Math.max(0,(start.viewportBottom+start.scrolled+excess)/start.scale)+'px';
+  change(travel/(start.scale*start.panels));
+  window.scrollTo(0,start.scrollTop+start.scrolled);
  }
  function edgeScroll(now){
   if(!start||horizontal)return;
@@ -306,31 +310,69 @@ function connectLayoutSizer(handle,row,column){
   // after a stalled frame and carry fractional pixels between frames.
   const elapsed=clampWorkspace(now-start.time,0,32)/1000;
   start.time=now;
-  // Measure from the press point, even when it is already in the edge
-  // zone. Ramp over 120 viewport pixels, independently of window scale.
-  const travel=lastY-start.y;
-  const speed=lastY>bottom && travel>0 && row.height<2400
-   ? 270*Math.min(1,travel/120,(lastY-bottom)/margin)
-   : lastY<margin && travel<0 && row.height>220
-    ? -162*Math.min(1,-travel/120,(margin-lastY)/margin) : 0;
+  // Leave the last few pixels at full speed so it is reachable even
+  // with the browser maximized. Reversing pulls the divider off the edge.
+  const travel=lastY-start.y,ramp=margin-6;
+  // At the last divider a new upward drag can start at the very
+  // bottom. Begin shrinking continuously within easy reach of that grip.
+  const upward=Math.max((margin-lastY)/ramp,start.last?(-travel-rowDragSlack)/(rowDragDistance-rowDragSlack):0);
+  const speed=lastY>bottom && travel>0 && start.direction>0 && row.height<rowHeightMax
+   ? 270*Math.min(1,travel/rowDragDistance,(lastY-bottom)/ramp)
+   : upward>0 && travel<0 && start.direction<0 && row.height>rowHeightMin && start.scrollTop+start.scrolled>0
+    ? -162*Math.min(1,-travel/rowDragDistance,upward) : 0;
   if(speed){
    const distance=speed*elapsed+start.remainder;
    const pixels=Math.round(distance);
    start.remainder=distance-pixels;
-   const from=window.scrollY;
-   resizeRow(from+pixels);
-   window.scrollTo(0,from+pixels);
+   if(pixels){
+    // Use an absolute scroll target to avoid accumulating rounding at
+    // fractional display scales.
+    start.scrolled=Math.max(-start.scrollTop,start.scrolled+pixels);
+    resizeRow();
+   }
   }else start.remainder=0;
   frame=requestAnimationFrame(edgeScroll);
  }
  handle.onpointerdown=event=>{
   if(!layoutEditing||layoutSaving||event.button!==0||start||horizontal&&handle.parentElement.classList.contains('stacked'))return;
   event.preventDefault();handle.focus({preventScroll:true});handle.setPointerCapture(event.pointerId);lastY=event.clientY;
-  start={pointer:event.pointerId,scale:uiScaleFactor(),time:performance.now(),remainder:0,y:event.clientY,x:event.clientX,pageY:event.clientY+window.scrollY,width:Math.max(1,workspaceElement.clientWidth-9*(row.panels.length-1)),sizes:[...row.sizes],height:row.height};
-  document.body.classList.add('resizing',horizontal?'resizing-columns':'resizing-rows');handle.classList.add('dragging');layoutDrag=()=>finish({pointerId:start?.pointer});if(!horizontal)frame=requestAnimationFrame(edgeScroll);
+  start={pointer:event.pointerId,scale:uiScaleFactor(),time:performance.now(),remainder:0,y:event.clientY,x:event.clientX,width:Math.max(1,workspaceElement.clientWidth-9*(row.panels.length-1)),sizes:[...row.sizes],height:row.height};
+  document.body.classList.add('resizing',horizontal?'resizing-columns':'resizing-rows');
+  handle.classList.add('dragging');layoutDrag=()=>finish({pointerId:start?.pointer});
+  if(!horizontal){
+   start.scrollTop=window.scrollY;start.scrolled=0;start.direction=0;
+   start.last=row===workspaceSettings.layout[workspaceSettings.layout.length-1];
+   start.panels=handle.previousElementSibling.classList.contains('stacked')?row.panels.length:1;
+   const bounds=workspaceElement.getBoundingClientRect();
+   start.viewportBottom=Math.min(bounds.bottom,window.innerHeight)-bounds.top;
+   if(dragSpaceReturn)dragSpaceReturn.pause();
+   frame=requestAnimationFrame(edgeScroll);
+  }
  };
- handle.onpointermove=event=>{if(start&&event.pointerId===start.pointer){lastY=event.clientY;if(horizontal)change(event.clientX-start.x);else resizeRow(window.scrollY);}};
- function finish(event){if(!start||event.pointerId!==start.pointer)return;start=null;if(frame)cancelAnimationFrame(frame);frame=null;layoutDrag=null;document.body.classList.remove('resizing','resizing-columns','resizing-rows');handle.classList.remove('dragging');}
+ handle.onpointermove=event=>{
+  if(!start||event.pointerId!==start.pointer)return;
+  if(horizontal){change((event.clientX-start.x)/start.scale);return;}
+  if(event.clientY===lastY)return;
+  start.direction=Math.sign(event.clientY-lastY);
+  lastY=event.clientY;resizeRow();
+ };
+ function finish(event){
+  if(!start||event.pointerId!==start.pointer)return;
+  start=null;if(frame)cancelAnimationFrame(frame);frame=null;layoutDrag=null;
+  if(!horizontal){
+   // Ease the extra space away on release if the page would otherwise
+   // jump back to its new end. Any new layout change takes precedence.
+   const held=workspaceElement.offsetHeight;
+   workspaceElement.style.minHeight='';
+   if(dragSpaceReturn){dragSpaceReturn.cancel();dragSpaceReturn=null;}
+   const resting=workspaceElement.offsetHeight;
+   if(held>resting+1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    dragSpaceReturn=workspaceElement.animate({minHeight:[held+'px',resting+'px']},{duration:240,easing:'ease-out'});
+   }
+   requestAnimationFrame(updatePageScrollStrip);
+  }
+  document.body.classList.remove('resizing','resizing-columns','resizing-rows');handle.classList.remove('dragging');
+ }
  handle.onpointerup=finish;handle.onpointercancel=finish;handle.onlostpointercapture=finish;
  handle.onkeydown=event=>{
   if(!layoutEditing||layoutSaving)return;
@@ -361,7 +403,7 @@ function renderScrollOptions(){
 }
 function applyPageScrollStrip(){
  const active=pageScrollFields.filter(strip=>scrollSideActive(strip.side));
- const budget=Math.max(24*active.length,window.innerWidth-320),desired=active.reduce((sum,strip)=>sum+workspaceSettings[strip.widthKey],0),extra=desired-24*active.length;
+ const budget=Math.max(24*active.length,document.documentElement.clientWidth-320),desired=active.reduce((sum,strip)=>sum+workspaceSettings[strip.widthKey],0),extra=desired-24*active.length;
  for(const strip of pageScrollFields){
   const visible=active.includes(strip),wanted=workspaceSettings[strip.widthKey];
   const width=desired>budget&&extra>0?24+(wanted-24)*(budget-24*active.length)/extra:wanted;

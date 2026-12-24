@@ -18,11 +18,17 @@ Backups sind standardmäßig aktiviert.
 
 Lade die [Windows-Datei](../downloads/CRAPCovers-Windows-x64.exe?raw=1) herunter und öffne sie per Doppelklick. Auf allen Systemen wird ein moderner Browser benötigt.
 
-## Schnellstart für Linux (Debian 12+, amd64)
+## Schnellstart für Linux
 
-1. Lade [crapcovers_2.1.6_amd64.deb](../downloads/crapcovers_2.1.6_amd64.deb?raw=1) herunter.
-2. Installiere mit: `sudo apt install ./crapcovers_2.1.6_amd64.deb`
-3. Starte über das Anwendungsmenü oder `/opt/crapcovers/crapcovers`.
+Du brauchst einen 64-Bit-Desktop, glibc ab 2.35 und einen aktuellen Browser. Schließe Covers vor einem Update.
+
+1. Wähle für x86-64 das [DEB für Debian, Ubuntu und Mint](../downloads/crapcovers_2.2.0_amd64.deb?raw=1), das [Fedora-RPM](../downloads/crapcovers-2.2.0-1.x86_64.rpm?raw=1) oder das [Arch-Paket](../downloads/crapcovers-2.2.0-1-x86_64.pkg.tar.zst?raw=1). Für Raspberry Pi OS mit 64 Bit gibt es das [arm64-DEB](../downloads/crapcovers_2.2.0_arm64.deb?raw=1).
+2. Öffne das Paket mit der Paketverwaltung und bestätige die Installation. Auf dem Pi wählst du per Rechtsklick **Paket installieren**.
+3. Starte **C.R.A.P. Covers** über das Anwendungsmenü.
+
+**Offline** · Verlangt die Paketverwaltung Internetzugriff oder schließt sie sich, speichere das passende [Installationsskript](../downloads/README.md#offline-installers) im persönlichen Ordner. Erlaube unter **Eigenschaften → Zugriffsrechte** das Ausführen als Programm. Wähle **Ausführen** oder **Im Terminal ausführen**, bestätige und gib bei Bedarf dein Passwort ein. Das hat unter Ubuntu 22.04 und Fedora 45 funktioniert. Die benötigten Systembibliotheken müssen bereits installiert sein.
+
+**Ohne Installation** · Entpacke auf x86-64 das [portable Archiv](../downloads/crapcovers-2.2.0-linux-x86_64.tar.gz?raw=1) und starte darin `crapcovers`. Lass den Ordner vollständig. Bei einem DEB oder RPM kannst du auch den Paketinhalt entpacken und darin `opt/crapcovers/crapcovers` starten. Ein Menüeintrag entsteht dabei nicht.
 
 ## Schnellstart (Python)
 

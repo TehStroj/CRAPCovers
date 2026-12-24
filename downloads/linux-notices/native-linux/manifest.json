@@ -288,12 +288,12 @@
     },
     {
       "file": "_internal/libexpat.so.1",
-      "sha256": "a0fbb882d2b454a933291f94f42be760f9f4e116898c58a12747423bcd3ebe5f",
-      "component": "libexpat1:amd64",
-      "version": "2.5.0-1+deb12u6",
-      "source_package": "expat",
-      "source_version": "2.5.0-1+deb12u6",
-      "notices": "native-linux/libexpat1-copyright.txt"
+      "sha256": "c0e217147b4d2183d4dbdf4c71ade391bea6c4b2c0fe7d6441d94d7be366d4d0",
+      "component": "Expat",
+      "version": "2.11.0",
+      "source_url": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+      "source_sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+      "notices": "native-linux/expat-COPYING.txt"
     },
     {
       "file": "_internal/libffi.so.8",

@@ -3,7 +3,6 @@ import argparse
 import importlib.metadata
 import os
 from pathlib import Path
-import platform
 import shutil
 import subprocess
 import sys
@@ -14,7 +13,7 @@ from crapcovers import __version__
 APP_SLUG = 'crapcovers'
 
 
-def build(onefile=True):
+def build(onefile=True, expat=None):
     if sys.platform.startswith('linux'):
         try:
             import tkinter  # noqa:F401
@@ -101,16 +100,28 @@ def build(onefile=True):
             collect(probe, license_dir)
             subprocess.run(args, cwd=str(ROOT), check=True)
         else:
-            collect(result, license_dir)
+            if expat:
+                destination = result/'_internal/libexpat.so.1'
+                if not destination.is_file() or destination.is_symlink():
+                    raise RuntimeError('Expected a bundled libexpat.so.1')
+                shutil.copyfile(expat, destination)
+            collect(result, license_dir, expat=expat)
             shutil.copytree(str(license_dir), str(result/'_internal/licenses'), dirs_exist_ok=True)
     return result
 
 
-def deb():
+def deb(all_formats=False):
     if not sys.platform.startswith('linux') or not shutil.which('dpkg-deb'):
         raise SystemExit('Build Debian packages on Debian/Ubuntu with dpkg-deb installed.')
     arch = subprocess.check_output(['dpkg', '--print-architecture'], text=True).strip()
-    output = build(onefile=False)
+    from linux_release import compatible_expat
+    output = build(onefile=False, expat=compatible_expat())
+    return package_linux(output, arch, all_formats)
+
+
+def package_linux(output, arch, all_formats=False):
+    from linux_release import FLOOR, arch_recipe, portable, rpm, verify_runtime
+    verify_runtime(output, arch)
     stage = ROOT/'build/deb'
     if stage.exists():
         shutil.rmtree(str(stage))
@@ -119,8 +130,20 @@ def deb():
     shutil.copyfile(str(ROOT/'assets/icon.png'),str(target/'icon.png'))
     control=stage/'DEBIAN';control.mkdir(parents=True)
     size=sum(p.stat().st_size for p in target.rglob('*') if p.is_file())//1024
-    libc = platform.libc_ver()[1]
-    (control/'control').write_text('Package: '+APP_SLUG+'\nVersion: '+__version__+'\nSection: sound\nPriority: optional\nArchitecture: '+arch+'\nMaintainer: C.R.A.P. Covers local build <noreply@localhost>\nDepends: libc6 (>= '+libc+'), libzstd1, zlib1g\nRecommends: xdg-utils, libx11-6, x11-utils\nInstalled-Size: '+str(size)+'\nDescription: Offline album artwork manager\n Private local browser interface for inspecting and safely changing cover art.\n', encoding='utf-8')
+    # PackageKit installs Recommends by default. Missing optional desktop
+    # helpers would make a local .deb require a network connection.
+    (control/'control').write_text(f"""Package: {APP_SLUG}
+Version: {__version__}
+Section: sound
+Priority: optional
+Architecture: {arch}
+Maintainer: C.R.A.P. Covers local build <noreply@localhost>
+Depends: libc6 (>= {FLOOR}), libzstd1, zlib1g, libxcb1
+Suggests: xdg-utils, libx11-6, x11-utils
+Installed-Size: {size}
+Description: Offline album artwork manager
+ Private local browser interface for inspecting and safely changing cover art.
+""", encoding='utf-8')
     applications=stage/'usr/share/applications';applications.mkdir(parents=True)
     (applications/f'{APP_SLUG}.desktop').write_text('[Desktop Entry]\nType=Application\nName=C.R.A.P. Covers\nComment=Offline album artwork manager\nExec=/opt/'+APP_SLUG+'/'+APP_SLUG+'\nIcon=/opt/'+APP_SLUG+'/icon.png\nTerminal=false\nStartupNotify=true\nCategories=AudioVideo;Audio;\n', encoding='utf-8')
     icons=stage/'usr/share/icons/hicolor/scalable/apps';icons.mkdir(parents=True)
@@ -135,12 +158,18 @@ def deb():
     for path in [stage]+list(stage.rglob('*')):
         path.chmod(0o755 if path.is_dir() or path.stat().st_mode & 0o111 else 0o644)
     subprocess.run(['dpkg-deb','--root-owner-group','--build',str(stage),str(package)],check=True)
+    if all_formats:
+        if arch == 'amd64':
+            print('Built:', arch_recipe(package, __version__))
+        print('Built:', portable(stage, __version__, arch))
+        print('Built:', rpm(stage, __version__, arch))
     return package
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--deb', action='store_true')
+    parser.add_argument('--linux', action='store_true', help='Build DEB, RPM and portable tar.gz from one runtime')
     args=parser.parse_args()
-    result=deb() if args.deb else build()
+    result=deb(args.linux) if args.deb or args.linux else build()
     print('Built:',result)

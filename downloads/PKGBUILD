@@ -1,0 +1,19 @@
+pkgname=crapcovers
+pkgver=2.2.0
+pkgrel=1
+pkgdesc='Local album artwork manager'
+arch=('x86_64')
+url='https://github.com/TehStroj/CRAPCovers'
+license=('GPL-3.0-or-later')
+depends=('glibc>=2.35' 'zlib' 'zstd')
+optdepends=('kdialog: KDE file chooser' 'zenity: GTK file chooser'
+            'libxcb: X11 or XWayland for the Tk fallback' 'xdg-utils: open the default browser and file manager')
+options=('!strip' '!debug')
+source=('crapcovers_2.2.0_amd64.deb')
+noextract=('crapcovers_2.2.0_amd64.deb')
+sha256sums=('bb07ec5d21c99695a72d2e0bdeddf7dd93f32cab1601cdd1cfff497531178e5a')
+
+package() {
+    bsdtar -xOf "$srcdir/crapcovers_2.2.0_amd64.deb" 'data.tar.*' | bsdtar -xf - -C "$pkgdir"
+    test -x "$pkgdir/opt/crapcovers/crapcovers"
+}

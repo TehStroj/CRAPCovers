@@ -14,6 +14,8 @@ C.R.A.P. Covers is een offline beheerprogramma voor albumhoezen in muziekbestand
 
 Back-ups staan standaard aan.
 
+[Stapsgewijze handleidingen voor C.R.A.P. Covers](guides/nl/README.md)
+
 ## Snel aan de slag met Windows (x64)
 
 Download het [Windows-programma](../downloads/CRAPCovers-Windows-x64.exe?raw=1) en dubbelklik erop. Op alle systemen is een moderne browser nodig.

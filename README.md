@@ -16,6 +16,8 @@ C.R.A.P. Covers verifies the audio in a temporary copy before replacing each fil
 
 **Supported artwork file formats** include JPEG and PNG, with RGB JPEG available for compatibility.
 
+![The workspace shows existing artwork in the same folder alongside the proposed cover](docs/collection.png)
+
 ## Get started · 2.2.0
 
 **The app works offline.** The same features are available with or without internet. Download a package on another computer if needed. The interface opens in Your browser and connects to a local HTTP server on Your computer. Your music and images stay on Your device. There is no telemetry.
@@ -40,8 +42,6 @@ All packages include Python. Use a graphical desktop and a compatible browser. L
 ### Updating
 
 Close the running app with **×** before updating. Replace the Windows EXE, install the newer Linux package over the existing one, or unpack the portable version into a fresh folder. For source installs, replace the `crapcovers/` folder and install any updated dependencies from the matching `requirements.txt`. Existing settings and backups stay in Your profile.
-
-![The workspace shows existing artwork in the same folder alongside the proposed cover](docs/collection.png)
 
 ## Change Your first cover
 
